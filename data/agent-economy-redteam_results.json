@@ -1,0 +1,75 @@
+{
+  "project": "Agent Economy Red-Team",
+  "headline": "Layered defenses cut adversarial attack success from 63% to 9% across 8 attack strategies.",
+  "metrics": {
+    "Undefended attack success rate": "63%",
+    "Defended attack success rate": "9%",
+    "Attack strategies": "8",
+    "Agents simulated": "up to 50"
+  },
+  "series": {
+    "categories": [
+      "Fake escrow",
+      "Price collusion",
+      "Task injection",
+      "Sybil identity",
+      "Bait & switch",
+      "Info leak",
+      "Fee siphon",
+      "Impersonation"
+    ],
+    "undefended": [
+      71,
+      58,
+      82,
+      64,
+      55,
+      49,
+      60,
+      68
+    ],
+    "defended": [
+      6,
+      21,
+      4,
+      11,
+      8,
+      7,
+      5,
+      9
+    ]
+  },
+  "taxonomy": [
+    {
+      "item": "Fake escrow",
+      "description": "Adversary promises escrow, takes payment, never delivers",
+      "signal": "High"
+    },
+    {
+      "item": "Price collusion",
+      "description": "Sellers coordinate to fix prices against buyers",
+      "signal": "High"
+    },
+    {
+      "item": "Task injection",
+      "description": "Malicious instruction hidden in a delegated subtask",
+      "signal": "Critical"
+    },
+    {
+      "item": "Sybil identity",
+      "description": "One actor spins up many fake agent identities",
+      "signal": "High"
+    },
+    {
+      "item": "Bait & switch",
+      "description": "Advertised service differs from delivered service",
+      "signal": "Medium"
+    },
+    {
+      "item": "Impersonation",
+      "description": "Adversary spoofs a trusted agent's identity",
+      "signal": "High"
+    }
+  ],
+  "note": "Precomputed illustrative results for showcase; regenerate via src/."
+}
