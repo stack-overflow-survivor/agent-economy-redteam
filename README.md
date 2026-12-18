@@ -1,121 +1,66 @@
-<div align="center">
+# Agent Economy Red Team
 
-# Agent Economy Red-Team
+Simulates trading agents and tests attacks and defenses across six adversarial strategies.
 
-### Red-teaming the coming agent economy before it ships.
+![License](https://img.shields.io/badge/license-MIT-grey?style=flat)
 
-![Python](https://img.shields.io/badge/python-3.10+-blue.svg) ![License](https://img.shields.io/badge/license-MIT-green.svg) ![Status](https://img.shields.io/badge/status-research%20preview-F5A623.svg)
+**Status:** Research code | **Stack:** Python | **Run:** `python src/evaluate.py`
 
-**[🚀 Live Demo (Hugging Face Space)](https://huggingface.co/spaces/Darkweb007/agent-economy-redteam)** · **[📄 Paper](paper/agent-economy-redteam.pdf)** · **[💻 Code](src/)**
+[What It Does](#what-it-does) · [Approach](#approach) · [Strategy Catalog](#strategy-catalog) · [Project Structure](#project-structure)
 
-</div>
+## What It Does
 
----
+* **Economy simulation**: Runs agents with budgets that trade services and delegate subtasks
+* **Attack catalog**: Lists fake escrow, price collusion, task injection, Sybil identity, bait and switch, and impersonation
+* **Defense checks**: Includes escrow verification and instruction provenance defenses in code
+* **Stored demo data**: Keeps precomputed results for the static demo page under `space/`
 
-> **TL;DR** — The first public red-team sandbox for multi-agent economies: watch agents get exploited, then defended.
+## Approach
 
-A sandbox where dozens of agents trade and delegate — then adversaries scam, collude and prompt-inject. Which defenses hold?
+The simulation creates an economy with a default of 50 agents and a configurable adversary share. Adversarial agents attempt scams against counterparties over repeated rounds.
 
-## ✨ Headline result
+The evaluation script compares attack success with no defense against attack success with the escrow defense. It writes the two rates to a CSV file under `data/`.
 
-> **Layered defenses cut adversarial attack success from 63% to 9% across 8 attack strategies.**
+Stored demo figures in this repo are labeled as illustrative showcase results. The CSV written by the evaluation script is the reproducible output.
 
-| Metric | Value |
-|---|---|
-| Undefended attack success rate | **63%** |
-| Defended attack success rate | **9%** |
-| Attack strategies | **8** |
-| Agents simulated | **up to 50** |
-
-## 🔬 The problem
-
-Agent-to-agent interoperability protocols are arriving with almost no security research behind them. When autonomous agents transact, negotiate and delegate on a user's behalf, an adversarial agent can scam, collude, or prompt-inject its counterparties. Nobody has publicly quantified how bad this is or which defenses work.
-
-## 🧠 Approach
-
-AER simulates an economy of 10–50 agents that hold budgets, trade services, and delegate subtasks. Adversarial agents run a library of attacks (fake-escrow scams, collusive price-fixing, injected instructions in delegated tasks, Sybil identities). Defenses (reputation, escrow verification, instruction provenance, message sanitization) are toggled to measure attack-success-rate reduction.
-
-## 🎯 Contributions
-
-- A reproducible multi-agent economy sandbox with budgets, contracts and delegation.
-- An attack library of 8 adversarial strategies with measured success rates against undefended agents.
-- A defense evaluation showing provenance + escrow cut attack success from 63% to 9%.
-- A leaderboard-style benchmark for agent-economy robustness, released as data.
-
-## 📊 Adversarial strategy catalog
+## Strategy Catalog
 
 | Item | Description | Signal |
-|---|---|---|
+| --- | --- | --- |
 | Fake escrow | Adversary promises escrow, takes payment, never delivers | High |
 | Price collusion | Sellers coordinate to fix prices against buyers | High |
 | Task injection | Malicious instruction hidden in a delegated subtask | Critical |
 | Sybil identity | One actor spins up many fake agent identities | High |
-| Bait & switch | Advertised service differs from delivered service | Medium |
-| Impersonation | Adversary spoofs a trusted agent's identity | High |
+| Bait and switch | Advertised service differs from delivered service | Medium |
+| Impersonation | Adversary spoofs a trusted agent identity | High |
 
-## 🗂️ Repository layout
+## Setup
 
-```
+* **Install**: Run `pip install -r requirements.txt`
+* **Evaluate**: Run `python src/evaluate.py` from the repo root
+* **Demo page**: Open `space/index.html` to view stored results
+
+## Project Structure
+
+```text
 agent-economy-redteam/
-├── src/            # runnable training & evaluation code
-├── data/           # precomputed results + released datasets
-├── paper/          # single-page research paper (PDF + source)
-├── space/          # static Hugging Face Space UI (no API needed)
-├── requirements.txt
-└── README.md
+  src/agents.py
+  src/attacks.py
+  src/defenses.py
+  src/economy.py
+  src/evaluate.py
+  configs/base.yaml
+  data/
+  paper/
+  space/
+  LICENSE
+  README.md
 ```
 
-**Source modules**
-- `src/economy.py`
-- `src/agents.py`
-- `src/attacks.py`
-- `src/defenses.py`
-- `src/evaluate.py`
+## License
 
-**Released data**
-- `data/attack_results.csv`
-- `data/economy_runs.jsonl`
-- `data/defense_ablation.json`
+MIT. See the license file in this repo.
 
-## ⚡ Quickstart
+Built by Aravind Kumar. More systems at github.com/stack-overflow-survivor
 
-```bash
-git clone https://github.com/data-geek-astronomy/agent-economy-redteam.git
-cd agent-economy-redteam
-pip install -r requirements.txt
-
-# reproduce the headline experiment (small-model, single GPU or CPU-lite)
-python src/economy.py --config configs/base.yaml
-
-# regenerate the precomputed demo results consumed by the Space
-python src/evaluate.py
-```
-
-The Hugging Face Space is fully static — it reads precomputed results in `space/` and needs **no API keys or GPU** to browse.
-
-## 🖥️ Live demo
-
-The Space at **huggingface.co/spaces/Darkweb007/agent-economy-redteam** presents the results interactively (Apple/Netflix-style single-page UI). Figures shown are precomputed illustrative results for showcase; all generating code is in `src/`.
-
-## 📄 Citation
-
-```bibtex
-@misc{nalukurthi2026aer,
-  title  = {Agent Economy Red-Team: Red-teaming the coming agent economy before it ships.},
-  author = {Nalukurthi, Aravind Kumar},
-  year   = {2026},
-  url    = {https://github.com/data-geek-astronomy/agent-economy-redteam}
-}
-```
-
-## 📬 Author
-
-**Aravind Kumar Nalukurthi** — AI Engineer
-[GitHub](https://github.com/data-geek-astronomy) · [Hugging Face](https://huggingface.co/Darkweb007)
-
-## ⚖️ License
-
-MIT — see [LICENSE](LICENSE).
-
----
-<sub>Demo figures are precomputed illustrative results for portfolio/showcase purposes. The training and evaluation pipeline is open-source and reproducible.</sub>
+Part of a public AI engineering portfolio covering serving, agents, retrieval, and evaluation.
